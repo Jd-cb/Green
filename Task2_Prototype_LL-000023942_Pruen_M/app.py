@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, session, url_for
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
+import os
 
 app = Flask(__name__)
 app.secret_key = "SECRET123"
@@ -178,8 +179,11 @@ def init_db():
 
 
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+db_path = os.path.join(BASE_DIR, "database.db")
+
 def get_db():
-    conn = sqlite3.connect("database.db", check_same_thread=False)
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -896,7 +900,7 @@ def update_item_status(item_id):
 
 
 
+init_db()
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
