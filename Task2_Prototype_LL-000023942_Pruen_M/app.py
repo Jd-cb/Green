@@ -8,7 +8,7 @@ app.secret_key = "SECRET123"
 
 
 def init_db():
-    conn = get_db()
+    conn = sqlite3.connect(db_path)
     c = conn.cursor()
     c.execute("""
     CREATE TABLE IF NOT EXISTS User (
