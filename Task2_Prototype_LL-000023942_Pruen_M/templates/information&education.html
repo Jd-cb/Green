@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+<h1>Information about our us and our producers!</h1>
+<div class="container-fluid mt-4">
+    <div class="row">
+
+        <div class="col-12">
+
+            <div class="row">
+                {% for article in articles[:2] %}
+                <div class="col-md-6 mb-4 d-flex">
+                    
+                        <div class="card h-100">
+                            <img src="{{ article['image'] or 'https://placehold.co/600x400/EEE/31343C' }}" class="card-img-top">
+                            <div class="card-body">
+                                <h5>{{ article['title'] }}</h5>
+                                <p>{{ article['summary'] }}</p>
+                            </div>
+                        </div>
+                    
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                {% for article in articles[2:5] %}
+                <div class="col-md-4 mb-4 d-flex">
+                    
+                        <div class="card h-100">
+                            <img src="{{ article['image'] or 'https://placehold.co/600x400/EEE/31343C' }}" class="card-img-top">
+                            <div class="card-body">
+                                <h6>{{ article['title'] }}</h6>
+                                <p>{{ article['summary'] }}</p>
+                            </div>
+                        </div>
+                 
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+<form method="POST" style="margin: 50px;">
+    <input name="name" placeholder="Product Name" class="form-control mb-2">
+    <input name="price" placeholder="Product Price" class="form-control mb-2">
+    <input name="image" placeholder="Image URL" class="form-control mb-2">
+    <select name="category" class="form-control mb-2" required>
+        <option value="">Select Category</option>
+    
+        <option value="Fruits">Fruits</option>
+        <option value="Vegetables">Vegetables</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Meat">Meat</option>
+        <option value="Eggs">Eggs</option>
+        <option value="Baked Goods">Baked Goods</option>
+        <option value="Drinks">Drinks</option>
+        <option value="Other">Other</option>
+    </select>
+    <textarea name="description" placeholder="Description" class="form-control mb-2"></textarea>
+    <input 
+    type="number" name="quantity" placeholder="Quantity in stock" class="form-control mb-2" min="0" required>
+
+    <button class="btn btn-success">Add Product</button>
+</form>
+
+
+{% endblock %}

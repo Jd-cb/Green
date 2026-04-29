@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+
+    <h1 class="mb-4">My Account</h1>
+
+
+    <div class="card mb-4 shadow">
+        <div class="card-body">
+            <h4>Loyalty Points</h4>
+            <h2 class="text-success">{{ points }} points </h2>
+    
+            <p>Progress to next reward (500 points)</p>
+            <div class="progress">
+                <div class="progress-bar bg-success" 
+                     style="width: {{ (points / 500) * 100 }}%">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card mb-4 shadow">
+        <div class="card-body">
+            <h4>Your Rewards</h4>
+
+            {% if rewards %}
+                <ul>
+                    {% for reward in rewards %}
+                        <li>{{ reward }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No rewards yet — keep shopping!</p>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <div class="card shadow">
+        <div class="card-body">
+            <h4>Past Orders</h4>
+
+            {% if orders %}
+                {% for order_data in orders %}
+                    <hr>
+
+                    <h5>Order #{{ order_data.order.order_id }}</h5>
+                    <p>Total: £{{ order_data.order.total_price }}</p>
+
+                    <table class="table">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Product Status</th>
+
+                        </tr>
+
+                        {% for item in order_data["items"] %}
+
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>£{{ item.product_price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                    <p><strong>Method:</strong> {{ order_data.order.delivery_type }}</p>
+
+                    {% if order_data.order.delivery_type == "delivery" %}
+                        <p><strong>Address:</strong> {{ order_data.order.delivery_address }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <p>No orders yet.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+&nbsp;
+
+{% endblock %}

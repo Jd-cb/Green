@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+        <h1 class="display-5 fw-bold">Welcome to Greenfield Local Hub</h1>
+        <p class="fs-5">Discover amazing products from independent producers</p>
+    </div>
+
+    <div class="row text-center mb-5">
+
+        <div class="col-md-4">
+            <div class="p-3 border rounded shadow-sm" style="height:140px;">
+                <h4>Fast Delivery</h4>
+                <p>Get your items quickly with our reliable delivery system or collect them at our physical location</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-3 border rounded shadow-sm" style="height:140px;">
+                <h4>Local Producers</h4>
+                <p>Support independent sustainable producers in your local area</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-3 border rounded shadow-sm" style="height:140px;">
+                <h4>Loyalty Rewards</h4>
+                <p>Earn points and unlock discounts as you shop</p>
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="mb-3">Featured Products</h3>
+
+    <div class="row">
+        {% for product in products[:4] %}
+        <div class="col-md-3">
+            <div class="card mb-4 shadow-sm">
+
+                <img src="{{ product.product_image }}" class="card-img-top" style="height:200px; object-fit:cover;">
+
+                <div class="card-body text-center">
+                    <h5>{{ product.product_name }}</h5>
+                    <p>£{{ product.product_price }}</p>
+
+                    <a href="/add_to_cart" class="btn btn-success btn-sm">
+                        Add to Cart
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

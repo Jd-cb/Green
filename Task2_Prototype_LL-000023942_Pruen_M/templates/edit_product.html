@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 600px;">
+
+
+<div class="card p-4 shadow-sm">
+    <h2 class="mb-4">Edit Product</h2>
+
+    <form method="POST">
+
+
+        <label class="form-label">Product Name</label>
+        <input type="text" name="name" class="form-control mb-3" value="{{ product.product_name }}" required>
+
+
+        <label class="form-label">Price (£)</label>
+        <input type="number" step="0.01" name="price" class="form-control mb-3" value="{{ product.product_price }}" required>
+
+
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control mb-3"rows="3">{{ product.product_description }}</textarea>
+
+
+        <label class="form-label">Image URL</label>
+        <input type="text" name="image" class="form-control mb-3" value="{{ product.product_image }}">
+
+
+        <select name="category" class="form-control mb-3" required>
+            <option value="Fruits" {% if product.category == "Fruits" %}selected{% endif %}>Fruits</option>
+            <option value="Vegetables" {% if product.category == "Vegetables" %}selected{% endif %}>Vegetables</option>
+            <option value="Dairy" {% if product.category == "Dairy" %}selected{% endif %}>Dairy</option>
+            <option value="Meat" {% if product.category == "Meat" %}selected{% endif %}>Meat</option>
+            <option value="Eggs" {% if product.category == "Eggs" %}selected{% endif %}>Eggs</option>
+            <option value="Baked Goods" {% if product.category == "Baked Goods" %}selected{% endif %}>Baked Goods</option>
+            <option value="Drinks" {% if product.category == "Drinks" %}selected{% endif %}>Drinks</option>
+            <option value="Other" {% if product.category == "Other" %}selected{% endif %}>Other</option>
+        </select>
+
+        <label class="form-label">Quantity</label>
+        <input type="number" name="quantity" class="form-control mb-3" value="{{ product.quantity }}" min="0"required>
+
+        <label class="form-label">Farm Name</label>
+        <input type="text" name="farm" class="form-control mb-4" value="{{ product.farm_name }}">
+
+
+        <div class="d-flex justify-content-between">
+            <a href="/products" class="btn btn-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-success">
+                Save Changes
+            </button>
+        </div>
+
+    </form>
+</div>
+
+
+</div>
+
+&nbsp;
+
+{% endblock %}
+
+
+

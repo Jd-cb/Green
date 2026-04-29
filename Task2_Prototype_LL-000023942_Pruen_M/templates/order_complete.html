@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="text-success">Order Complete!</h1>
+        <p class="lead">Thank you for your purchase</p>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Order Summary</h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if order_items %}
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% set grand_total = 0 %}
+
+                    {% for item in order_items %}
+                        {% set total = item.price * item.quantity %}
+                        {% set grand_total = grand_total + total %}
+
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>£{{ item.price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>£{{ total }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+            <hr>
+
+            <div class="text-end">
+                <h4>Total Paid: <strong>£{{ session.order_total }}</strong></h4>            
+            </div>
+
+            {% else %}
+                <p>No items found in this order.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/products" class="btn btn-primary btn-success">Continue Shopping</a>
+    </div>
+
+</div>
+
+&nbsp;
+
+{% endblock %}

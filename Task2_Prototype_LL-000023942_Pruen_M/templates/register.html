@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>
+    Register Here:
+</h1>
+
+
+&nbsp;
+
+
+<form method="POST" style="margin: 10px;">
+
+    <input name="username" placeholder="Username" class="form-control mb-2">
+
+    <input name="password" type="password" placeholder="Password" class="form-control mb-2">
+
+    <select name="role" class="form-control mb-2">
+        <option value="customer">Customer</option>
+        <option value="producer">Producer</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button class="btn btn-success">Register</button>
+
+</form>
+
+<div class="white_space2">
+
+</div>
+{% endblock %}
